@@ -18,6 +18,7 @@
    * Can iterate list of parameters in plugin
    * Can get type of parameter (discrete, continuous, etc.), see for example [Juce param class hierarchy](https://docs.juce.com/master/classAudioProcessorParameter.html)
    * Can set value with sample-rate accuracy  
+   * Can set the value of any param in standard way or normalized way (with values in range 0-1)
    * Can get the number of inputs and outputs
 * Can ask a list of banks / patches
 * Can set a patch (a preset, similar to a predefined state cf below)
