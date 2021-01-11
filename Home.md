@@ -9,24 +9,30 @@ _(The following is work in progress.)_
 
 ## Tutorials
 
-### Effects Plugins
+### Develop Effects Plugins
 
 * Effects plugin with WebAudio Nodes (JavaScript)
-  * Part 1: Processing Setup
-  * Part 2: Parameters
-  * Part 3: Developing a GUI
+  * Part 1: Setup Processing 
+  * Part 2: Specify Parameters and Make Connections
+  * Part 3: Develop a GUI
+  * Part 4: Publishing
 * Effects plugin with WebAssembly and AudioWorklet (JavaScript, C++)
 * Effects plugin with Faust
 * Effects plugin with Csound
 * Effects plugin with iPlug2
 
-### Instrument Plugins (MIDI)
+### Develop Instrument Plugins (MIDI)
 
 * Instrument plugin with WebAudio Nodes (JavaScript)
-  * Part 1: Processing Setup
-  * Part 2: Parameters
-  * Part 3: Developing a GUI
+  * Part 1: Setup Processing 
+  * Part 2: Specify Parameters and Make Connections
+  * Part 3: Develop a GUI
+  * Part 4: Publishing
 * Instrument plugin with WebAssembly and AudioWorklet (JavaScript, C++)
 * Instrument plugin with Faust
 * Instrument plugin with Csound
 * Instrument plugin with iPlug2
+
+### Host Plugins in your Application
+
+* Loading and instantiating plugins from URL
