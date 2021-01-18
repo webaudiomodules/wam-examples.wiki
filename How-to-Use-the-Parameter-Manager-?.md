@@ -20,7 +20,7 @@ By using `ParamMgrFactory.create` static method, the developer will create an in
 
 0. Direct to `AudioParam`, no need to declare the `paramsConfig` and the `paramsMapping`, declare only the `internalParamsConfig`.
 
-![Direct to AudioParam](https://raw.githubusercontent.com/53js/webaudiomodule/master/packages/sdk/src/ParamMgr/img/paramMgr_0.png)
+![Direct to AudioParam](packages/sdk/src/ParamMgr/img/paramMgr_0.png)
 
 > If the developer leaves the `paramsConfig` and the `paramsMapping` undefined, the SDK will derive the `paramsConfig` from the `internalParamsConfig`, which means they are containing same parameter names and values. The `paramsMapping` will be filled with peer to peer mappings with no value mapping.
 
@@ -36,7 +36,7 @@ const paramMgr = await ParamMgrFactory.create(wam, { internalParamsConfig });
 
 1. Direct + default event listeners or `AudioParam`s, no need to declare the `paramsConfig` and the `paramsMapping`, declare only the `internalParamsConfig`.
 
-> ![Direct + default event listeners or `AudioParam`s](https://raw.githubusercontent.com/53js/webaudiomodule/master/packages/sdk/src/ParamMgr/img/paramMgr_1.png)
+> ![Direct + default event listeners or `AudioParam`s](packages/sdk/src/ParamMgr/img/paramMgr_1.png)
 
 > If the developer declared the `internalParamsConfig` and leaves the `paramsMapping` unset, the SDK will automatically make links between the *exposed parameters* and the *internal parameters*, taking account of the giving `AudioParam`, or the `onChange` callback with the `automationRate`.
 
@@ -58,7 +58,7 @@ const paramMgr = await ParamMgrFactory.create(wam, { internalParamsConfig });
 
 2. Mapping + default event listeners or `AudioParam`s pattern, need to declare the `paramsConfig`, `internalParamsConfig` and the `paramsMapping`
 
-> ![Mapping + default event listeners or `AudioParam`s pattern](https://raw.githubusercontent.com/53js/webaudiomodule/master/packages/sdk/src/ParamMgr/img/paramMgr_2.png)
+> ![Mapping + default event listeners or `AudioParam`s pattern](packages/sdk/src/ParamMgr/img/paramMgr_2.png)
 
 > This pattern is useful when a different mapping is needed between the *internal parameters* and the *exposed parameters*.
 
