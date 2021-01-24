@@ -26,8 +26,8 @@ Here, as declared in the TypeScript definition file `interface WebAudioModule<No
 ```TypeScript
 declare class MyAudioNode extends GainNode {} // For example
 declare class MyWAM extends WebAudioModule<MyAudioNode> {
-    get audioNode(): MyAudioNode;
-    createAudioNode(): Promise<MyAudioNode>;
+	get audioNode(): MyAudioNode;
+	createAudioNode(): Promise<MyAudioNode>;
 }
 ```
 
@@ -37,10 +37,10 @@ As an example:
 
 ```JavaScript React
 class MyWAM extends WebAudioModule<MyAudioNode> {
-    async createGui() {
-        const div = document.createElement("div");
-        ReactDOM.render(<ModuleGUI wamInstance={wamInstance} />, div);
-        return div;
-    }
+	async createGui() {
+		const div = document.createElement("div");
+		ReactDOM.render(<ModuleGUI wamInstance={wamInstance} />, div);
+		return div;
+	}
 }
 ```

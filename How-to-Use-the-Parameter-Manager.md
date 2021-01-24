@@ -28,8 +28,8 @@ By using `ParamMgrFactory.create` static method, the developer will create an in
 ```JavaScript
 // if audioNode.gain and audioNode.freq are AudioParams
 const internalParamsConfig = {
-    gain: audioNode.gain,
-    freq: audioNode.freq
+	gain: audioNode.gain,
+	freq: audioNode.freq
 };
 const paramMgr = await ParamMgrFactory.create(wam, { internalParamsConfig });
 ```
@@ -45,13 +45,13 @@ const paramMgr = await ParamMgrFactory.create(wam, { internalParamsConfig });
 > For example:
 ```JavaScript
 const internalParamsConfig = {
-    enabled: {
-        onChange: (value, prevValue) => {
-            console.log(`Param "enabled" has been changed from ${prevValue} to ${value}`);
-        }, // callback
-        automationRate: 10 // 10 times/sec
-    },
-    gain: audioNode.gain // AudioParam
+	enabled: {
+		onChange: (value, prevValue) => {
+			console.log(`Param "enabled" has been changed from ${prevValue} to ${value}`);
+		}, // callback
+		automationRate: 10 // 10 times/sec
+	},
+	gain: audioNode.gain // AudioParam
 };
 const paramMgr = await ParamMgrFactory.create(wam, { internalParamsConfig });
 ```
@@ -71,32 +71,32 @@ const paramMgr = await ParamMgrFactory.create(wam, { internalParamsConfig });
 > For example:
 ```JavaScript
 const paramsConfig = {
-    mix: {
-        defaultValue: 0.5,
-        minValue: 0,
-        maxValue: 1
-    }
+	mix: {
+		defaultValue: 0.5,
+		minValue: 0,
+		maxValue: 1
+	}
 }
 const internalParamsConfig = {
-    dryGain: dryGainNode.gain,
-    wetGain: wetGainNode.gain,
+	dryGain: dryGainNode.gain,
+	wetGain: wetGainNode.gain,
 };
 const paramsMapping = {
-    mix: {
-        dryGain: {
-            sourceRange: [0.5, 1],
-            targetRange: [1, 0],
-        },
-        wetGain: {
-            sourceRange: [0, 0.5],
-            targetRange: [0, 1],
-        },
-    },
+	mix: {
+		dryGain: {
+			sourceRange: [0.5, 1],
+			targetRange: [1, 0],
+		},
+		wetGain: {
+			sourceRange: [0, 0.5],
+			targetRange: [0, 1],
+		},
+	},
 };
 const option = {
-    paramsConfig,
-    internalParamsConfig,
-    paramsMapping
+	paramsConfig,
+	internalParamsConfig,
+	paramsMapping
 };
 const paramMgr = await ParamMgrFactory.create(wam, option);
 ```
@@ -108,9 +108,9 @@ const paramMgr = await ParamMgrFactory.create(wam, option);
 To get it work with the Parameter Manager, see this example:
 
 ```JavaScript
-import WebAudioModule from 'sdk/src/WebAudioModule';
-import ParamMgrFactory from 'sdk/src/ParamMgr/ParamMgrFactory';
-import CompositeAudioNode from 'sdk/src/ParamMgr/CompositeAudioNode';
+import WebAudioModule from 'wamsdk/src/WebAudioModule';
+import ParamMgrFactory from 'wamsdk/src/ParamMgr/ParamMgrFactory';
+import CompositeAudioNode from 'wamsdk/src/ParamMgr/CompositeAudioNode';
 
 class MyCompositeAudioNode extends CompositeAudioNode {
 	setup(output, paramMgr) {
@@ -121,21 +121,21 @@ class MyCompositeAudioNode extends CompositeAudioNode {
 }
 
 export default class MyWam extends WebAudioModule {
-    //... other settings
+	//... other settings
 	async createAudioNode(initialState) {
-        const gainNode = new GainNode(this.audioContext);
-        
-        const compositeNode = new MyCompositeAudioNode(this.audioContext);
+		const gainNode = new GainNode(this.audioContext);
+		
+		const compositeNode = new MyCompositeAudioNode(this.audioContext);
 
 		const internalParamsConfig = {
-            gain: gainNode.gain
+			gain: gainNode.gain
 		};
 
-        const paramMgrNode = await ParamMgrFactory.create(this, { internalParamsConfig });
+		const paramMgrNode = await ParamMgrFactory.create(this, { internalParamsConfig });
 
-        compositeNode.setup(gainNode, paramMgrNode);
+		compositeNode.setup(gainNode, paramMgrNode);
 
-        if (initialState) compositeNode.setState(initialState);
+		if (initialState) compositeNode.setState(initialState);
 
 		return compositeNode;
 	}
