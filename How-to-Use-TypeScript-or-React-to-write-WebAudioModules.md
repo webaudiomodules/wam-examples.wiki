@@ -1,5 +1,3 @@
-# Use TypeScript / React to write WebAudioModules
-
 This document will guide developers to develop WebAudio Modules using TypeScript and/or React.
 
 The WebAudio Module SDK provides TypeScript definition files along with JavaScript files. 
