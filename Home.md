@@ -16,6 +16,7 @@ _(The following is work in progress.)_
   * Part 2: Specify Parameters and Make Connections
   * Part 3: Develop a GUI
   * Part 4: Publishing
+* Effects plugin with AudioWorklet (JavaScript)
 * Effects plugin with WebAssembly and AudioWorklet (JavaScript, C++)
 * Effects plugin with Faust
 * Effects plugin with Csound
@@ -28,6 +29,7 @@ _(The following is work in progress.)_
   * Part 2: Specify Parameters and Make Connections
   * Part 3: Develop a GUI
   * Part 4: Publishing
+* Instrument plugin with AudioWorklet (JavaScript)
 * Instrument plugin with WebAssembly and AudioWorklet (JavaScript, C++)
 * Instrument plugin with Faust
 * Instrument plugin with Csound
