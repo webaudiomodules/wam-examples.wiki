@@ -121,7 +121,7 @@ The following properties and methods should also be implemented.
 
 5. `moduleId` getter that returns an identifier of the current WAM, usually composed by its vender + its name.
 
-6. `instanceId` getter that returns an unique identifier of the current WAM instance.
+6. `instanceId` getter that returns the unique identifier of the current WAM instance.
 
 7. `descriptor` getter that returns a `WamDescriptor`, same as the WAM's information in the JSON file.
 
@@ -201,5 +201,65 @@ a set of boolean properties indicating the IO support of the WAM. They are optio
 18. `hasOscOutput`
 19. `hasSysexInput`
 20. `hasSysexOutput`
+
+### WamNode interface
+`WamNode` is an extended WebAudio `AudioNode`, available with the `audioNode` getter under the `WebAudioModule` interface. 
+
+A WAM host will use its native (or overridden) [`connect`](https://www.w3.org/TR/webaudio/#dom-audionode-connect) and [`disconnect`](https://www.w3.org/TR/webaudio/#dom-audionode-disconnect) methods to run its underlying DSP in an audio graph. The `WamNode` can also be the destination node of any `AudioNode` connection.
+
+In this `WamNode` interface, the related `WebAudioModule` can be found using the `module` getter.
+
+It has following methods:
+
+Lifecycle related:
+
+1. `destroy`: This method should be called by the host before removing the `WamNode`. The WAM developer could perform a clean up by overriding this method. For example, remove event listeners or close AudioWorklet port.
+
+State related:
+
+2. `getState`
+3. `setState`
+
+A state could be any serializable type used to store or restore a state of a WAM.
+
+Parameters related:
+
+4. `getParameterInfo`
+5. `getParameterValues`
+6. `setParameterValues`
+
+Note that a WAM parameter is different from WebAudio `AudioParam` to support audio thread side manipulations. To schedule automations to the WAM parameters, the host can use `scheduleEvents`.
+
+Event related:
+
+7. `scheduleEvents`: schedule an WAM event with a timestamp.
+8. `clearEvents`: remove all the future events.
+
+An WAM events can contain parameter changes, MIDI events, etc. To all a WAM to send events to other WAMs the host can call following methods.
+
+9. `connectEvents`
+10. `disconnectEvents`
+
+These events will be dispatched when sended or processed at the scheduled time. The host can capture them by `addEventListener`.
+
+11. `getCompensationDelay`: The host can get a compensation delay hint value in samples. The value is not measured by the host but provided by the WAM developer.
+
+### WamProcessor interface
+
+Each WAM plugin should provide an `WamProcessor` interface on the `AudioWorklet` thread. The interface is extended by an `AudioWorkletProcessor`, created by an `WamNode`. It has the following getters and methods:
+
+1. `moduleId` getter: returns an identifier of the current WAM, same as in the `WebAudioModule` interface.
+
+2. `instanceId` getter: returns the unique identifier of the current WAM instance, same as in the `WebAudioModule` interface.
+
+3. `getCompensationDelay`
+4. `scheduleEvents`
+5. `clearEvents`
+6. `destroy`
+
+They are the same as in the `WamNode` interface.
+
+7. `emitEvents` can be used by the WAM to pass any event to downstream WAMs in the event graph.
+
 
 
