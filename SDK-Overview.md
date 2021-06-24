@@ -220,7 +220,14 @@ State related:
 2. `getState`
 3. `setState`
 
-A state could be any serializable type used to store or restore a state of a WAM.
+```JavaScript
+(async () => {
+    const currentState = await wamNode.getState();
+    await wamNode.setState(currentState);
+})();
+```
+
+A state could be any serializable type used to save or restore a state of a WAM.
 
 Parameters related:
 
@@ -240,13 +247,17 @@ An WAM events can contain parameter changes, MIDI events, etc. To all a WAM to s
 9. `connectEvents`
 10. `disconnectEvents`
 
+The connection should be done on the audio thread by calling `webAudioModules.connectEvents` or `webAudioModules.disconnectEvents`.
+
 These events will be dispatched when sended or processed at the scheduled time. The host can capture them by `addEventListener`.
 
 11. `getCompensationDelay`: The host can get a compensation delay hint value in samples. The value is not measured by the host but provided by the WAM developer.
 
 ### WamProcessor interface
 
-Each WAM plugin should provide an `WamProcessor` interface on the `AudioWorklet` thread. The interface is extended by an `AudioWorkletProcessor`, created by an `WamNode`. It has the following getters and methods:
+Each WAM plugin should provide an `WamProcessor` interface on the `AudioWorklet` thread. The interface is extended by an `AudioWorkletProcessor`, created by an `WamNode`. On the audio thread, the processor can access a `WamEnv` interface under `globalThis.webAudioModules`. When the processor is created, it should call `webAudioModules.create(this);` to register itself to the `WamEnv`.
+
+`WamProcessor` has the following getters and methods:
 
 1. `moduleId` getter: returns an identifier of the current WAM, same as in the `WebAudioModule` interface.
 
@@ -255,7 +266,7 @@ Each WAM plugin should provide an `WamProcessor` interface on the `AudioWorklet`
 3. `getCompensationDelay`
 4. `scheduleEvents`
 5. `clearEvents`
-6. `destroy`
+6. `destroy`: the method should disconnect from its event graph by calling `webAudioModules.destroy(this);`
 
 They are the same as in the `WamNode` interface.
 
